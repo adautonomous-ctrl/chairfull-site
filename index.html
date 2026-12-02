@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChairFull — Content That Books Your Chair</title>
+<meta name="description" content="Done-for-you Instagram posts, captions and reel scripts for lash, brow and nail techs. Join the waitlist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, premium, calm — a lash studio's appointment card, not a hype funnel
+   IDEA: the page behaves like a phone feed: the product is shown as a live Instagram grid
+   PICTURE: a phone with a 3x3 grid of kit posts and a "booked" calendar chip
+   COLOUR and TYPE: cream ground, espresso ink, blush accent; Cormorant Garamond titles, DM Sans body
+   LAYOUT: hero (copy + phone), what's inside, how it works, waitlist, FAQ, footer */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7efe6,#1d1612);--card:light-dark(#fffaf4,#2a201b);--ink:light-dark(#3b2a24,#f3e7dc);
+--soft:light-dark(#7a6358,#c9b4a6);--blush:light-dark(#e8b4a8,#c98d80);--line:light-dark(#ead9cb,#3e3029);--deep:light-dark(#3b2a24,#f3e7dc);--on-deep:light-dark(#f7efe6,#1d1612)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 max(5vw,18px)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font:600 28px/1 "Cormorant Garamond",serif;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--deep);color:var(--on-deep);font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer}
+.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blush);outline-offset:2px}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+h1,h2{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0 0 16px}
+h1{font-size:clamp(40px,6vw,64px)}h2{font-size:clamp(32px,4.4vw,46px)}
+h3{font-size:18px;margin:0 0 6px}
+.lead{font-size:18px;color:var(--soft);max-width:34em}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;padding:32px 0 72px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 14px}
+.note{font-size:14px;color:var(--soft)}
+.phone{justify-self:center;width:min(320px,100%);aspect-ratio:9/18.5;background:var(--card);border:10px solid var(--deep);border-radius:42px;padding:16px 12px;box-shadow:0 30px 60px -25px rgba(59,42,36,.45);position:relative}
+.ph-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.av{width:42px;height:42px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font:600 11px "Cormorant Garamond",serif}
+.ph-name{font-weight:700;font-size:13px}.ph-sub{font-size:11px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.tile{aspect-ratio:4/5;border-radius:4px;padding:7px;display:flex;align-items:flex-end;font:600 12px/1.05 "Cormorant Garamond",serif;color:var(--ink)}
+.t1{background:#f3d9cf}.t2{background:#fffaf4;border:1px solid #ead9cb}.t3{background:#3b2a24;color:#f7efe6}
+.t4{background:#ead9cb}.t5{background:#e8b4a8}.t6{background:#fffaf4;border:1px solid #ead9cb}
+.chip{position:absolute;left:-28px;bottom:70px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13px;box-shadow:0 12px 30px -15px rgba(59,42,36,.5)}
+.chip b{display:block;font-size:15px}
+.band{padding:72px 0;border-top:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.num{font:600 40px/1 "Cormorant Garamond",serif;display:block;margin-bottom:8px}
+.card p{margin:0;color:var(--soft);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}
+.steps p{color:var(--soft);margin:0}
+.dot{width:36px;height:36px;border-radius:50%;background:var(--blush);display:grid;place-items:center;font-weight:700;margin-bottom:12px;color:#3b2a24}
+.wl{background:var(--deep);color:var(--on-deep);border-radius:28px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.wl .lead{color:inherit;opacity:.8}
+form{display:grid;gap:12px}
+label{font-size:14px;font-weight:500}
+input,select{width:100%;min-height:50px;border-radius:12px;border:1px solid transparent;padding:0 14px;font:16px "DM Sans",sans-serif;background:var(--bg);color:var(--ink)}
+form .btn{background:var(--blush);color:#3b2a24}
+.ok{display:none;background:rgba(255,255,255,.08);border-radius:14px;padding:18px}
+.fine{font-size:13px;opacity:.75;margin:4px 0 0}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:700;list-style:none;min-height:28px}
+summary::after{content:"+";float:right;font-size:20px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);margin:10px 0 0}
+footer{padding:40px 0;font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+@media(max-width:860px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero,.wl{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.chip{left:-6px}.hero{gap:36px}}
+@media(prefers-reduced-motion:no-preference){.phone{animation:rise .9s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="logo" href="#top">ChairFull</a><a class="btn ghost" href="#waitlist">Join the waitlist</a></nav>
+
+<section class="hero" id="top">
+  <div>
+    <h1>Instagram content that books your chair.</h1>
+    <p class="lead">Done-for-you posts, captions and reel scripts for lash, brow and nail techs. Open Canva, add your photos, post. Your feed is handled for the next 90 days.</p>
+    <div class="cta"><a class="btn" href="#waitlist">Get early access</a><a class="btn ghost" href="#inside">See what's inside</a></div>
+    <p class="note">Waitlist members get the founding price at launch.</p>
+  </div>
+  <div class="phone" aria-label="Preview of an Instagram feed built with the ChairFull kit">
+    <div class="ph-top"><div class="av">Your logo</div><div><div class="ph-name">yourlashstudio</div><div class="ph-sub">Lash artist · Book below</div></div></div>
+    <div class="grid">
+      <div class="tile t1">Openings this week</div><div class="tile t2">Classic, hybrid or volume?</div><div class="tile t3">5 aftercare rules</div>
+      <div class="tile t4">Meet your artist</div><div class="tile t5">Before &amp; after</div><div class="tile t6">Fill reminder</div>
+      <div class="tile t2">My service menu</div><div class="tile t3">3 lash myths</div><div class="tile t1">Next month is open</div>
+    </div>
+    <div class="chip">Every post ends with<b>a reason to book</b></div>
+  </div>
+</section>
+
+<section class="band" id="inside">
+  <h2>Everything in the kit</h2>
+  <p class="lead">Built around one goal: turning followers into booked appointments.</p>
+  <div class="cards">
+    <div class="card"><span class="num">90</span><h3>Editable posts</h3><p>Carousels, single posts and story frames, designed in Canva.</p></div>
+    <div class="card"><span class="num">90</span><h3>Ready captions</h3><p>Written to start DMs and fill your calendar. Swap in your name and city.</p></div>
+    <div class="card"><span class="num">30</span><h3>Reel scripts</h3><p>Hooks, shot lists and on-screen text you can film in your studio.</p></div>
+    <div class="card"><span class="num">1</span><h3>Booking calendar</h3><p>What to post each day so your feed mixes proof, teaching and offers.</p></div>
+  </div>
+</section>
+
+<section class="band">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div><div class="dot">1</div><h3>Open the templates</h3><p>One link opens the kit in your Canva account.</p></div>
+    <div><div class="dot">2</div><h3>Add your brand</h3><p>Change colours, logo and photos in a few minutes.</p></div>
+    <div><div class="dot">3</div><h3>Post and get booked</h3><p>Copy the caption, post, and follow the calendar.</p></div>
+  </div>
+</section>
+
+<section class="band" id="waitlist">
+  <div class="wl">
+    <div>
+      <h2>Be first in line</h2>
+      <p class="lead">Join the waitlist for launch day, the founding price, and a free sample pack of posts.</p>
+    </div>
+    <div>
+      <form id="f" novalidate>
+        <p hidden><label>Company <input name="company" id="hp" tabindex="-1" autocomplete="off"></label></p>
+        <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@studio.com"></div>
+        <div><label for="role">I'm a…</label>
+          <select id="role" name="role"><option>Lash artist</option><option>Brow artist</option><option>Nail tech</option><option>Esthetician</option><option>Other beauty pro</option></select></div>
+        <button class="btn" type="submit">Join the waitlist</button>
+        <p class="fine">We'll only email you about ChairFull. Unsubscribe anytime.</p>
+      </form>
+      <div class="ok" id="ok" role="status"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <h2>Questions</h2>
+  <details><summary>Do I need Canva Pro?</summary><p>You need a Canva account to edit the templates. We'll confirm at launch which pieces, if any, need Pro.</p></details>
+  <details><summary>Is this only for lash artists?</summary><p>The first kit is written for lash artists. Brow, nail and esthetician editions are planned. Tell us what you do when you join.</p></details>
+  <details><summary>Will my feed look like everyone else's?</summary><p>Every template uses your colours, logo and photos, and the captions use your name and city.</p></details>
+  <details><summary>When does it launch?</summary><p>Soon. Waitlist members hear first.</p></details>
+</section>
+
+<footer><span>© 2026 ChairFull</span><span>hello@chairfull.beauty</span></footer>
+</div>
+
+<script>
+{
+  const f=document.getElementById('f'),ok=document.getElementById('ok'),em=document.getElementById('email');
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!em.value||!em.checkValidity()){em.focus();em.setAttribute('aria-invalid','true');return}
+    if(document.getElementById('hp').value)return;
+    const btn=f.querySelector('button');btn.disabled=true;btn.textContent='Joining…';
+    const body=new URLSearchParams({'fields[email]':em.value.trim(),'fields[role]':document.getElementById('role').value,'ml-submit':'1','anticsrf':'true'});
+    const url='https://assets.mailerlite.com/jsonp/2840201/forms/205716658149393469/subscribe';
+    const done=()=>{f.style.display='none';ok.style.display='block';
+      ok.textContent="You're on the list! We'll email you on launch day with your founding price."};
+    const fail=()=>{btn.disabled=false;btn.textContent='Join the waitlist';ok.style.display='block';
+      ok.textContent='Something went wrong. Please try again in a moment.'};
+    fetch(url,{method:'POST',body})
+      .then(r=>r.json()).then(j=>{if(j&&j.success)done();else fail()})
+      .catch(()=>fetch(url,{method:'POST',mode:'no-cors',body}).then(done).catch(fail));
+  });
+}
+</script>
+</body>
+</html>
