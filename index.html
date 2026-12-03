@@ -345,5 +345,41 @@ footer{padding:40px 0;font-size:14px;color:var(--soft);display:flex;flex-wrap:wr
   });
 }
 </script>
+<style>
+/* Phone layout (most visitors come from Instagram/TikTok on a phone) */
+.mbar{display:none}
+@media(max-width:600px){
+ body{font-size:16px}
+ h1{font-size:40px}h2{font-size:31px}
+ .lead{font-size:16.5px}
+ .band{padding:44px 0}
+ .hero{gap:28px!important;padding-top:8px}
+ .cta{flex-wrap:nowrap;gap:10px;margin:22px 0 12px}.cta .btn{flex:1;padding:0 10px;font-size:15px}
+ .facts{display:none}
+ .stage{padding-right:0;width:min(330px,100%)}
+ .reel{display:none}
+ .chip{position:static;display:inline-block;margin:14px 0 0}
+ .stage .note{margin-top:10px!important;text-align:left!important}
+ .studio{min-height:340px}.studio .wrap{padding-block:36px}
+ .sample{gap:24px;margin-top:22px}
+ .cards{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+ .card{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:12px;padding:16px 18px}
+ .card .num{grid-row:span 2;font-size:34px;margin:0}
+ .card h3{margin:0 0 2px;font-size:16px}
+ .card p{grid-column:2;font-size:14.5px}
+ .who{gap:10px}.who figure{aspect-ratio:16/9}.who h3{font-size:24px}.who p{font-size:14px}
+ .how img{display:none}
+ .wl{border-radius:22px}.wl-img{min-height:150px!important}
+ footer{flex-direction:column;gap:6px}
+ .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;min-height:52px;border-radius:999px;background:var(--deep);color:var(--on-deep);font-weight:700;text-decoration:none;align-items:center;justify-content:center;box-shadow:0 12px 30px -10px rgba(59,42,36,.6);transition:opacity .2s,transform .2s}
+ .mbar.hide{opacity:0;transform:translateY(80px);pointer-events:none}
+ body{padding-bottom:76px}
+}
+</style>
+<a class="mbar" id="mbar" href="#waitlist">Join the waitlist · free sample pack</a>
+<script>
+{const b=document.getElementById('mbar'),t=[document.getElementById('top'),document.getElementById('waitlist')];
+ if('IntersectionObserver' in window){const seen=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));b.classList.toggle('hide',seen.size>0)},{threshold:.15});t.forEach(x=>x&&io.observe(x));}}
+</script>
 </body>
 </html>
