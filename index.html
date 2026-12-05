@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ChairFull — A fully booked calendar without becoming a content creator</title>
-<meta name="description" content="Done-for-you Instagram posts, captions and reel scripts for lash artists, built in Canva. Join the waitlist for a free sample pack.">
+<meta name="description" content="Done-for-you Instagram posts, captions and reel scripts for lash artists, built in Canva. Get a free 7-post pack that books clients this week.">
 <meta property="og:title" content="ChairFull — A fully booked calendar without becoming a content creator">
 <meta property="og:description" content="Done-for-you posts, captions and reel scripts for lash artists. Open Canva, add your photos, post.">
 <meta property="og:image" content="https://chairfull.beauty/assets/lash-artist-working.jpg">
@@ -56,7 +56,7 @@ nav{display:flex;justify-content:space-between;align-items:center;gap:16px;paddi
 @media(max-width:760px){.links a:not(.btn){display:none}}
 </style>
 <nav aria-label="Main"><a class="logo" href="#top">ChairFull</a>
-  <div class="links"><a href="#inside">What's inside</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a class="btn ghost" href="#waitlist">Join the waitlist</a></div>
+  <div class="links"><a href="#inside">What's inside</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a class="btn ghost" href="#waitlist">Free 7-post pack</a></div>
 </nav>
 
 <style>
@@ -92,8 +92,8 @@ nav{display:flex;justify-content:space-between;align-items:center;gap:16px;paddi
   <div>
     <h1>A fully booked calendar, without becoming a content creator.</h1>
     <p class="lead">Done-for-you posts, captions and reel scripts for lash artists. Open Canva, add your photos, post. Your feed is planned for you, and every post gives followers a reason to book.</p>
-    <div class="cta"><a class="btn" href="#waitlist">Get early access</a><a class="btn ghost" href="#inside">See a sample post</a></div>
-    <p class="note">Waitlist members get a free sample pack and the founding price. Brow and nail editions come later.</p>
+    <div class="cta"><a class="btn" href="#waitlist">Get the free pack</a><a class="btn ghost" href="#inside">See a sample post</a></div>
+    <p class="note">Free: 7 ready posts and captions that answer a first-timer's questions. You also get the founding price when the full kit launches.</p>
     <ul class="facts" aria-label="What the kit includes">
       <li>Posts</li><li>Captions</li><li>Reel scripts</li><li>Posting calendar</li>
     </ul>
@@ -274,14 +274,14 @@ form .btn{background:var(--blush);color:#3b2a24}
   <div class="wl">
     <div class="wl-img"><img src="assets/lash-artist-working.jpg" alt="A lash artist applying extensions to a relaxed client" width="1000" height="1500" loading="lazy" style="object-position:center 30%"></div>
     <div class="wl-body">
-      <h2>Be first in line</h2>
-      <p class="lead">Join the waitlist and you'll get:</p>
-      <ul class="perks"><li>A free sample pack of posts and captions</li><li>The founding price on launch day</li><li>A say in what the brow and nail editions include</li></ul>
+      <h2>Get 7 free posts that book clients</h2>
+      <p class="lead">Enter your email and you'll get:</p>
+      <ul class="perks"><li>The free 7-post pack with ready captions, to download right away</li><li>The founding price on launch day</li><li>A say in what the brow and nail editions include</li></ul>
       <form id="f" novalidate><input id="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
         <div><label for="email">Email</label><input id="email" type="email" autocomplete="email" required placeholder="you@studio.com" aria-describedby="email-err"><p class="err" id="email-err" aria-live="polite"></p></div>
         <div><label for="role">I'm a…</label>
           <select id="role"><option>Lash artist</option><option>Brow artist</option><option>Nail tech</option><option>Esthetician</option><option>Other beauty pro</option></select></div>
-        <button class="btn full" type="submit">Join the waitlist</button>
+        <button class="btn full" type="submit">Send me the free pack</button>
         <p class="fine full">We'll only email you about ChairFull. Unsubscribe anytime.</p>
       </form>
       <div class="ok" id="ok" role="status"></div>
@@ -306,7 +306,7 @@ details p{color:var(--soft);margin:10px 0 0}
     <details><summary>Will my feed look like everyone else's?</summary><p>Every template takes on your colours, logo and photos, and the captions use your name, city and services, so your feed reads as yours.</p></details>
     <details><summary>Do I have to film reels?</summary><p>Reels are optional. If you do film, each script gives you the hook, the shots to take on your phone between clients, and the on-screen text.</p></details>
     <details><summary>What will it cost?</summary><p>The founding price goes to the waitlist before anyone else, along with the launch date.</p></details>
-    <details><summary>When does it launch?</summary><p>Soon. Waitlist members hear first and get the sample pack before launch.</p></details>
+    <details><summary>When does it launch?</summary><p>Soon. Waitlist members hear first. The free 7-post pack is yours as soon as you sign up.</p></details>
   </div>
 </section>
 
@@ -338,8 +338,8 @@ footer{padding:40px 0;font-size:14px;color:var(--soft);display:flex;flex-wrap:wr
     const btn = f.querySelector('button'); btn.disabled = true; btn.textContent = 'Joining…';
     const body = new URLSearchParams({'fields[email]': em.value.trim(), 'fields[role]': document.getElementById('role').value, 'ml-submit': '1', 'anticsrf': 'true'});
     const url = 'https://assets.mailerlite.com/jsonp/2840201/forms/205716658149393469/subscribe';
-    const done = () => { f.style.display = 'none'; ok.style.display = 'block'; ok.textContent = "You're on the list! Watch your inbox for the free sample pack and your founding price."; };
-    const fail = () => { btn.disabled = false; btn.textContent = 'Join the waitlist'; ok.style.display = 'block'; ok.textContent = 'Something went wrong. Please try again in a moment.'; };
+    const done = () => { f.style.display = 'none'; ok.style.display = 'block'; ok.innerHTML = 'You\'re in! Opening your free pack… <a href="free-pack.html">Tap here if it doesn\'t open</a>.'; setTimeout(() => { location.href = 'free-pack.html'; }, 900); };
+    const fail = () => { btn.disabled = false; btn.textContent = 'Send me the free pack'; ok.style.display = 'block'; ok.textContent = 'Something went wrong. Please try again in a moment.'; };
     fetch(url, {method: 'POST', body}).then(r => r.json()).then(j => { if (j && j.success) done(); else fail(); })
       .catch(() => fetch(url, {method: 'POST', mode: 'no-cors', body}).then(done).catch(fail));
   });
@@ -376,7 +376,7 @@ footer{padding:40px 0;font-size:14px;color:var(--soft);display:flex;flex-wrap:wr
  body{padding-bottom:76px}
 }
 </style>
-<a class="mbar" id="mbar" href="#waitlist">Join the waitlist · free sample pack</a>
+<a class="mbar" id="mbar" href="#waitlist">Get the free 7-post pack</a>
 <script>
 {const b=document.getElementById('mbar'),t=[document.getElementById('top'),document.getElementById('waitlist')];
  if('IntersectionObserver' in window){const seen=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));b.classList.toggle('hide',seen.size>0)},{threshold:.15});t.forEach(x=>x&&io.observe(x));}}
